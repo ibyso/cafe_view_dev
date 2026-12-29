@@ -2,6 +2,18 @@
 
 개인 카페 사장님·매니저가 올린 사진, 매출, 리뷰로 매장을 진단하는 웹 서비스입니다.
 
+> **설계서를 보기 전에 [CHANGES.md](CHANGES.md)를 먼저 확인하세요.** 요구사항 정의서와 설계서는 승인 당시 그대로 보관하고, 이후 바뀐 결정은 `CHANGES.md`에만 적습니다. 내용이 다르면 `CHANGES.md`를 따릅니다.
+
+## 문서 안내
+
+| 문서 | 내용 |
+|---|---|
+| [CHANGES.md](CHANGES.md) | 원문과 달라진 결정 |
+| [요구사항 정의서](<요구사항 정의서 최종본.md>) | 요구사항 원문. 수정하지 않음 |
+| [system_design/](system_design/) | 설계서 7종 원문. 수정하지 않음 |
+| [AGENTS.md](AGENTS.md) | Codex용 작업 지침 |
+| [.claude/CLAUDE.md](.claude/CLAUDE.md) | Claude Code용 작업 지침 |
+
 이 문서는 팀원이 개발 서버에 접속할 수 있게 준비하는 방법을 안내합니다. DB 접속과 프로젝트 실행 방법은 해당 환경을 구성한 뒤 추가합니다.
 
 ## 공유하면 안 되는 정보
@@ -114,6 +126,7 @@ Start-Service ssh-agent
 - Git for Windows에도 `ssh`가 들어 있어 AI 도구가 그쪽을 실행할 수 있습니다. 그러면 Windows `ssh-agent`를 쓰지 못해 접속에 실패할 수 있으므로, 6단계처럼 전체 경로로 실행하게 합니다.
 - 개발 서버는 함께 쓰는 환경입니다. 설치, 삭제, 설정 변경은 AI가 실행하기 전에 직접 확인합니다.
 - Claude Code는 이 저장소에서 [.claude/CLAUDE.md](.claude/CLAUDE.md)의 작업 규칙을 자동으로 읽습니다. 함께 등록된 hook을 쓰려면 Node.js가 필요합니다.
+- Codex는 [AGENTS.md](AGENTS.md)를 자동으로 읽습니다.
 
 ## 접속이 안 될 때
 

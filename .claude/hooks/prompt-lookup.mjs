@@ -1,4 +1,4 @@
-// UserPromptSubmit hook: 프롬프트에 적힌 설계 ID의 원문 위치(파일·줄 범위)를 알려 준다.
+// UserPromptSubmit hook: 프롬프트에 적힌 설계 ID의 원문 위치(파일·줄 범위)와 CHANGES.md의 변경 여부를 알려 준다.
 // 줄 번호는 저장해 두지 않고 매번 원문에서 찾는다. 어떤 오류가 나도 exit 0이다.
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -9,6 +9,7 @@ const LIMIT = 9000; // 공식 상한 10,000자보다 낮게 둔다
 const MAX_IDS = 12;
 const EXCERPT = 160;
 const REQ_FILE = '요구사항 정의서 최종본.md';
+const CHANGES_FILE = 'CHANGES.md';
 const DESIGN_DIR = 'system_design';
 const DESIGN_NOS = ['01', '02', '03', '04', '05', '06', '07'];
 
@@ -46,6 +47,7 @@ const ID_RE = new RegExp(
       'SC-[PUA]-\\d{2}',
       'ENV-\\d',
       '(?:CMP|NET|BOOT|OPS|VER|GATE|TS|VAL|EXT|MV|AIV|UIV|CT)-\\d{2}',
+      'CHG-\\d{3}',
       'M\\d{2}',
     ].join('|') +
     ')(?![A-Za-z0-9_]|-[A-Za-z0-9]|\\.\\d)',
@@ -212,7 +214,44 @@ function lookupRow(doc, sec, id) {
   return row ? [showRow(doc, row)] : [];
 }
 
+// ---- 원문과 달라진 결정 ----
+
+let changeList;
+function changes() {
+  if (changeList) return changeList;
+  const doc = load(CHANGES_FILE);
+  changeList = doc.heads
+    .filter((h) => h.level === 2 && /^CHG-\d{3}(?!\d)/.test(h.text))
+    .map((head) => {
+      const sec = section(doc, (h) => h === head);
+      const cell = (name) => rowOf(sec, name)?.cells[1] ?? '';
+      return {
+        id: head.text.slice(0, 7),
+        sec,
+        status: cell('상태'),
+        targets: cell('대상').split(',').map((t) => t.trim()).filter(Boolean),
+      };
+    });
+  return changeList;
+}
+
+// 절과 그 하위 소절은 서로의 변경도 알린다(S02-01 ↔ S02-01.b)
+const related = (a, b) => a === b || a.startsWith(`${b}.`) || b.startsWith(`${a}.`);
+const showChange = (c) => `${showSection(c.sec)} [${c.status || '상태 없음'}]`;
+
+function changesFor(id) {
+  if (id.startsWith('CHG-')) return [];
+  try {
+    return changes()
+      .filter((c) => !c.status.startsWith('대체됨') && c.targets.some((t) => related(id, t)))
+      .map((c) => `변경 있음, 원문보다 우선: ${showChange(c)}`);
+  } catch (e) {
+    return [`${CHANGES_FILE} 확인 못 함 (${errCode(e)})`];
+  }
+}
+
 function lookup(id) {
+  if (id.startsWith('CHG-')) return changes().filter((c) => c.id === id).map(showChange);
   if (/^S\d/.test(id)) {
     const sec = findSection(id);
     return sec ? [showSection(sec, id)] : [];
@@ -246,7 +285,7 @@ function main() {
     } catch (e) {
       found = [`hook 오류: 원문을 읽지 못함 (${errCode(e)})`];
     }
-    out.push(`- ${id} → ${found.join('\n  - ')}`);
+    out.push(`- ${id} → ${[...changesFor(id), ...found].join('\n  - ')}`);
   }
   if (ids.length > MAX_IDS) out.push(`- 그 밖의 ID ${ids.length - MAX_IDS}개는 생략함`);
 
