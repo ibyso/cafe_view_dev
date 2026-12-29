@@ -2,7 +2,7 @@
 
 지난 내용을 쌓지 않고 최신 상태로 고쳐 쓴다. 이력은 WORKLOG.md에 있다.
 
-최종 갱신: 2026-12-29 18:00
+최종 갱신: 2026-12-29 18:05
 
 ## 현재 위치
 
@@ -10,13 +10,14 @@
 - 컨텍스트 관리 문서와 hook은 `master`에 병합했다.
 - 가비아 클라우드 개발 서버에 `ssh gabia-dev`로 접속하는 것을 확인했다. 키 암호는 Windows `ssh-agent`가 처리한다. 서버에는 아무것도 설치하거나 바꾸지 않았다.
 - 서버 조회 결과(2026-12-29): Ubuntu 24.04.5 LTS, 16코어, 메모리 62GiB(스왑 없음), 디스크 96GB 중 94GB 여유. git과 Python 3.12.3은 있고 Docker, Node, PostgreSQL, Redis, Nginx, gcc는 명령이 없다.
-- 접속 안내 `README.md`를 작성했다. 기록 문서와 함께 `docs/dev-server-access` 브랜치에 커밋했고 `master`에는 병합하지 않았다.
-- 원문과 달라진 결정은 최상위 `CHANGES.md`에 적는다. CHG-001은 서버 OS, CHG-002는 개발용 PostgreSQL 위치, CHG-003은 개발 서버의 통합 테스트 겸용, CHG-004는 `develop` 병합 시 배포, CHG-005는 SSH 터널 접속이다. 모두 `docs/dev-server-access` 브랜치에 커밋했다. Codex용 지침은 `AGENTS.md`다.
+- 접속 안내 `README.md`를 작성했다.
+- 원문과 달라진 결정은 최상위 `CHANGES.md`에 적는다. CHG-001은 서버 OS, CHG-002는 개발용 PostgreSQL 위치, CHG-003은 개발 서버의 통합 테스트 겸용, CHG-004는 `develop` 병합 시 배포, CHG-005는 SSH 터널 접속이다. Codex용 지침은 `AGENTS.md`다.
+- GitHub 원격이 연동됐다. `docs/dev-server-access`를 `master`에 병합하고 `master`와 `develop`을 같은 커밋으로 푸시했다.
 
 ## 다음 작업과 순서
 
 1. 사용자 지시를 기다린다. 개발 서버 수정을 포함한 프로젝트 작업은 지시가 있을 때까지 시작하지 않는다(2026-12-29 사용자 지시).
-2. 구현을 시작하라고 하면 `develop` 브랜치를 만들고 W1 기반부터 진행한다. 절차는 SKILLS.md의 "구현 단위 진행"에 있다.
+2. 구현을 시작하라고 하면 `develop`에서 작업 브랜치를 만들고 W1 기반부터 진행한다. 절차는 SKILLS.md의 "구현 단위 진행"에 있다.
 
 ## 지킬 점
 
@@ -28,7 +29,8 @@
 
 | 항목 | 이유 |
 |---|---|
-| 구현 시작 시점 | 시작해야 설치와 `develop` 생성이 가능하다 |
+| 구현 시작 시점 | 시작해야 설치가 가능하다 |
+| GitHub 설정 | 기본 브랜치를 `develop`으로 변경, 브랜치 보호, 비밀값 푸시 차단, 팀원 초대는 사용자가 GitHub에서 한다 |
 
 ## 하지 않은 검증
 
