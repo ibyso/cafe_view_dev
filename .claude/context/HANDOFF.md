@@ -7,7 +7,7 @@
 ## 현재 위치
 
 - 요구사항과 설계는 승인됐고 구현은 시작하지 않았다.
-- 컨텍스트 관리 문서와 hook을 `docs/context-management` 브랜치에 만들었다. `master`에는 아직 병합하지 않았다.
+- 컨텍스트 관리 문서와 hook을 `docs/context-management` 브랜치에 커밋했다(`e11e1f2`). `master`에는 아직 병합하지 않았다.
 
 ## 다음 작업과 순서
 
