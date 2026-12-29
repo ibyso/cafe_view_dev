@@ -2,7 +2,7 @@
 
 지난 내용을 쌓지 않고 최신 상태로 고쳐 쓴다. 이력은 WORKLOG.md에 있다.
 
-최종 갱신: 2026-12-29 17:37
+최종 갱신: 2026-12-29 18:00
 
 ## 현재 위치
 
@@ -11,7 +11,7 @@
 - 가비아 클라우드 개발 서버에 `ssh gabia-dev`로 접속하는 것을 확인했다. 키 암호는 Windows `ssh-agent`가 처리한다. 서버에는 아무것도 설치하거나 바꾸지 않았다.
 - 서버 조회 결과(2026-12-29): Ubuntu 24.04.5 LTS, 16코어, 메모리 62GiB(스왑 없음), 디스크 96GB 중 94GB 여유. git과 Python 3.12.3은 있고 Docker, Node, PostgreSQL, Redis, Nginx, gcc는 명령이 없다.
 - 접속 안내 `README.md`를 작성했다. 기록 문서와 함께 `docs/dev-server-access` 브랜치에 커밋했고 `master`에는 병합하지 않았다.
-- 원문과 달라진 결정은 최상위 `CHANGES.md`에 적는다. CHG-001로 모든 서버 OS를 Ubuntu 24.04로 정했다. Codex용 지침 `AGENTS.md`도 만들었다. 같은 브랜치에 커밋했다.
+- 원문과 달라진 결정은 최상위 `CHANGES.md`에 적는다. CHG-001은 서버 OS, CHG-002는 개발용 PostgreSQL 위치, CHG-003은 개발 서버의 통합 테스트 겸용, CHG-004는 `develop` 병합 시 배포, CHG-005는 SSH 터널 접속이다. 모두 `docs/dev-server-access` 브랜치에 커밋했다. Codex용 지침은 `AGENTS.md`다.
 
 ## 다음 작업과 순서
 
@@ -29,7 +29,6 @@
 | 항목 | 이유 |
 |---|---|
 | 구현 시작 시점 | 시작해야 설치와 `develop` 생성이 가능하다 |
-| 개발 DB 위치를 CHG-002로 등록할지 | S02-02.a는 개발자별 PC에 PostgreSQL과 Redis를 설치하는 구성인데, 사용자는 개발 서버의 DB를 호출하는 방식으로 정했다 |
 
 ## 하지 않은 검증
 
