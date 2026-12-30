@@ -18,7 +18,7 @@
 
 ## 공유하면 안 되는 정보
 
-이 저장소는 공개를 전제로 합니다. 아래 정보는 저장소, 이슈, PR, AI 대화창에 올리지 않습니다.
+이 저장소는 누구나 볼 수 있는 공개 저장소입니다. 아래 정보는 저장소, 이슈, PR, AI 대화창에 올리지 않습니다.
 
 - 비밀번호, 키 암호(passphrase), API 키, 토큰
 - 개인키 파일. 이름에 `.pub`이 **없는** 파일이며 다른 팀원에게도 보내지 않습니다.
@@ -119,6 +119,34 @@ Start-Service ssh-agent
 ```
 
 암호를 묻지 않고 `CONNECTED`가 나오면 설정이 끝난 것입니다.
+
+## 브랜치와 협업 방법
+
+| 브랜치 | 용도 | 반영 방법 |
+|---|---|---|
+| `master` | 배포 | 통합 테스트를 통과한 `develop`에서 PR |
+| `develop` | 개발 통합, 통합 테스트 | 개인 브랜치에서 PR |
+| 개인 브랜치 | 각자 작업 | 자기 브랜치에 커밋하고 푸시 |
+
+처음 한 번, `develop`에서 자기 이름의 브랜치를 만듭니다.
+
+```powershell
+git clone https://github.com/ibyso/cafe_view_dev.git
+cd cafe_view_dev
+git switch -c <별명> origin/develop --no-track
+git push -u origin <별명>
+```
+
+작업을 시작할 때와 PR을 만들기 전에는 `develop`의 최신 내용을 받습니다.
+
+```powershell
+git fetch origin
+git merge origin/develop
+```
+
+- 작업이 끝나면 자기 브랜치를 푸시하고 GitHub에서 `develop`으로 PR을 만듭니다.
+- 개인 브랜치를 계속 쓰므로 PR은 **Create a merge commit**으로 병합합니다. Squash나 Rebase로 병합하면 다음 PR에서 같은 변경이 다시 충돌할 수 있습니다.
+- `master`와 `develop`에는 직접 푸시할 수 없습니다.
 
 ## AI 코딩 도구로 접속할 때
 
