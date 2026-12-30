@@ -9,6 +9,9 @@ import { fileURLToPath } from 'node:url';
 const EVENT = 'PostToolUse';
 const THRESHOLD = 40;
 const STEP = 10;
+// hook에는 모델의 최대 창(예: 1,000,000)이 오지만 /context는 실제로 쓰는 창(400,000)을 기준으로 한다.
+// 둘 중 작은 값으로 계산한다. /context의 전체 토큰 수가 달라지면 이 값을 맞춘다.
+const WINDOW_CAP = 400_000;
 const KEEP_MS = 7 * 24 * 60 * 60 * 1000;
 const MB = 1024 * 1024;
 const TAIL_SIZES = [MB / 2, 4 * MB, 16 * MB]; // 못 찾을 때만 더 넓게 읽는다
@@ -121,8 +124,9 @@ function main() {
     return;
   }
   if (!input || input.agent_id) return; // 서브에이전트는 대상이 아니다
-  const size = input.context_window?.context_window_size;
-  if (!Number.isFinite(size) || size <= 0) return; // 창 크기는 추측하지 않는다
+  const reported = input.context_window?.context_window_size;
+  if (!Number.isFinite(reported) || reported <= 0) return; // 창 크기가 오지 않으면 계산하지 않는다
+  const size = Math.min(reported, WINDOW_CAP);
   if (!input.transcript_path) return;
 
   const prefix = statePrefix(input.session_id);
