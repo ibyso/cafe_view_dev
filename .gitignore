@@ -1,0 +1,15 @@
+# 비밀값. 공개 저장소이므로 절대 커밋하지 않는다 (S02-04.f)
+.env
+.env.*
+!.env.example
+/env/
+
+# 인증서와 키
+*.pem
+*.key
+*.p12
+*.pfx
+
+# DB 덤프
+*.dump
+*.sql.gz

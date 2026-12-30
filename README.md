@@ -14,7 +14,7 @@
 | [AGENTS.md](AGENTS.md) | Codex용 작업 지침 |
 | [.claude/CLAUDE.md](.claude/CLAUDE.md) | Claude Code용 작업 지침 |
 
-이 문서는 팀원이 개발 서버에 접속할 수 있게 준비하는 방법을 안내합니다. DB 접속과 프로젝트 실행 방법은 해당 환경을 구성한 뒤 추가합니다.
+이 문서는 팀원이 개발 서버와 개발용 DB에 접속할 수 있게 준비하는 방법을 안내합니다. 프로젝트 실행 방법은 해당 환경을 구성한 뒤 추가합니다.
 
 ## 공유하면 안 되는 정보
 
@@ -120,6 +120,48 @@ Start-Service ssh-agent
 
 암호를 묻지 않고 `CONNECTED`가 나오면 설정이 끝난 것입니다.
 
+## 개발용 DB 접속
+
+개발용 PostgreSQL 18은 개발 서버에 있고 서버 내부에서만 접속을 받습니다. 그래서 SSH 터널을 먼저 연결하고 자기 PC의 `localhost`로 접속합니다. 위의 "개발 서버 접속 설정"을 6단계까지 마친 뒤 진행합니다.
+
+### 1. 계정 받기
+
+서버 관리자에게 자기 계정 번호와 DB 비밀번호를 1:1 비공개 채널로 받습니다. 계정마다 자기 데이터베이스에만 접속할 수 있습니다.
+
+| 항목 | 값 |
+|---|---|
+| 계정 | `cafe_dev_<번호>` |
+| 데이터베이스 | `cafe_dev_<번호>_virtual` |
+
+비밀번호는 자기 PC의 `.env`나 비밀번호 관리 도구에만 저장합니다. 잊어버리면 관리자에게 새 비밀번호를 요청합니다.
+
+### 2. 터널 연결하기
+
+```powershell
+& "$env:WINDIR\System32\OpenSSH\ssh.exe" -N -o ExitOnForwardFailure=yes -L 127.0.0.1:15432:127.0.0.1:5432 gabia-dev
+```
+
+연결되면 아무 메시지 없이 멈춘 것처럼 보입니다. DB를 쓰는 동안 이 창을 열어 두고, 끝나면 `Ctrl+C`로 닫습니다. macOS와 Linux에서는 앞의 경로 대신 `ssh`를 씁니다.
+
+### 3. DB에 접속하기
+
+DB 도구에는 아래 값을 넣습니다.
+
+| 항목 | 값 |
+|---|---|
+| Host | `127.0.0.1` |
+| Port | `15432` |
+| Database | `cafe_dev_<번호>_virtual` |
+| User | `cafe_dev_<번호>` |
+
+`psql`이 설치돼 있으면 다른 창에서 아래 명령을 실행하고 비밀번호를 입력합니다.
+
+```powershell
+psql -h 127.0.0.1 -p 15432 -U cafe_dev_<번호> -d cafe_dev_<번호>_virtual
+```
+
+개발용 DB에는 **가상 데이터만** 넣습니다. 실제 매출, 리뷰, 개인정보는 넣지 않습니다.
+
 ## 브랜치와 협업 방법
 
 | 브랜치 | 용도 | 반영 방법 |
@@ -166,6 +208,10 @@ git merge origin/develop
 | `Host key verification failed` | 4단계를 먼저 했는지. 이미 접속했던 서버라면 임의로 넘어가지 말고 관리자에게 확인 |
 | `Could not resolve hostname gabia-dev` | `config` 파일의 위치와 `Host` 이름. 파일 이름이 `config.txt`가 아닌지 |
 | `Could not open a connection to your authentication agent` | `ssh-agent` 서비스가 켜져 있는지, 5단계 명령을 전체 경로로 실행했는지 |
+| DB 접속 시 `Connection refused` | 터널 창이 열려 있는지, 포트를 `15432`로 넣었는지 |
+| 터널 연결 시 `Address already in use` 또는 `cannot listen to port` | 이미 열어 둔 터널이 있는지. 다른 프로그램이 쓰는 포트라면 `15432`를 다른 번호로 변경 |
+| DB 접속 시 `password authentication failed` | 계정 번호와 비밀번호가 맞는지 |
+| DB 접속 시 `permission denied for database` | 자기 번호의 데이터베이스인지 |
 
 키 등록을 해제하려면 아래 명령을 실행합니다. 키 파일은 지워지지 않습니다.
 

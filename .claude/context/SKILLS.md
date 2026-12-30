@@ -72,7 +72,7 @@ S01-06.c는 소유 문서를 먼저 고치라고 하지만 이 프로젝트에�
 1. 커밋과 푸시는 개발자 본인의 개인 브랜치에만 한다(S02-04.a). 커밋 전에 `git branch --show-current`로 확인한다.
 2. 파일을 지정해서 추가하고 비밀값, 개인 경로, 실제 자료가 없는지 확인한다.
 3. 메시지는 `docs:`, `feat:`, `fix:` 같은 머리말과 한국어 요약으로 쓴다.
-4. 푸시와 PR은 사용자가 따로 요청할 때 한다. GitHub 규칙이 `master`와 `develop`의 직접 푸시를 막으므로 개인 브랜치를 푸시하고 `develop`으로 PR을 만든다. PR은 merge commit으로 병합한다.
+4. 푸시는 사용자가 따로 요청할 때 개인 브랜치에만 한다. GitHub 규칙이 `master`와 `develop`의 직접 푸시를 막으므로 `develop`에는 PR로 반영한다. `develop` PR은 사람이 직접 만들고 관리하며 Claude는 하지 않는다. PR은 merge commit으로 병합한다.
 5. `master`에는 통합 테스트를 통과한 `develop`만 PR로 반영한다(CHG-004).
 
 ## 함께 쓸 만한 스킬
