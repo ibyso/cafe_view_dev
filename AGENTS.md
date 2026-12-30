@@ -5,7 +5,8 @@ Codex 등 `AGENTS.md`를 읽는 AI 코딩 도구를 위한 지침이다. Claude 
 ## 작업 전에 읽을 것
 
 1. `CHANGES.md`: 원문과 달라진 결정. **작업을 시작할 때마다 먼저 읽는다.**
-2. `.claude/context/HANDOFF.md`, `.claude/context/STATUS.md`: 현재 위치와 진행 상태
+2. `.claude/context/STATUS.md`: 팀 공용 진행 상태. 자기가 맡은 줄만 고친다.
+   `.claude/context/<현재 브랜치 이름>/HANDOFF.md`, `WORKLOG.md`: 개인 인계 문서와 작업 이력. 다른 사람의 폴더는 읽기만 한다. 폴더가 없으면 `SKILLS.md`의 "개인 기록 폴더 만들기"를 따른다.
 3. `.claude/context/MEMORY.md`: 오래 유지되는 결정과 틀리기 쉬운 점
 4. `.claude/context/DOCS_INDEX.md`: 작업별로 읽을 원문 위치. 원문은 13,000줄이 넘으므로 통째로 읽지 않고 필요한 범위만 읽는다.
 5. `.claude/context/SKILLS.md`: 구현, 마무리, 커밋 절차

@@ -19,7 +19,7 @@ const SOURCES = [
   'system_design/06.화면 및 프론트엔드 설계서.md',
   'system_design/07.API 인터페이스 설계서.md',
 ];
-const HANDOFF = '.claude/context/HANDOFF.md';
+const CONTEXT_DIR = '.claude/context'; // 개인 인계 문서는 이 아래 브랜치 이름 폴더에 둔다
 const STATUS = '.claude/context/STATUS.md';
 
 const ROOT =
@@ -125,6 +125,28 @@ function readDoc(rel) {
   }
 }
 
+// 현재 브랜치 이름의 폴더에서 개인 인계 문서를 찾는다.
+function readHandoff() {
+  const place = `${CONTEXT_DIR}/<개인 브랜치>/HANDOFF.md`;
+  let branch;
+  try {
+    branch = git(['branch', '--show-current']).trim();
+  } catch (e) {
+    return { rel: place, note: `브랜치 확인 못 함 (hook 오류: ${errCode(e)})` };
+  }
+  if (!branch || branch === 'master' || branch === 'develop') {
+    return {
+      rel: place,
+      note: `현재 ${branch || '브랜치 없음(detached HEAD)'} 상태라 개인 인계 문서를 넣지 않음. 작업 전에 개인 브랜치로 전환한다.`,
+    };
+  }
+  const doc = readDoc(`${CONTEXT_DIR}/${branch}/HANDOFF.md`);
+  if (doc.note === '파일 없음') {
+    doc.note = '파일 없음. SKILLS.md의 "개인 기록 폴더 만들기"에 따라 만든다. 다른 사람의 폴더는 고치지 않는다.';
+  }
+  return doc;
+}
+
 // 문서 한 건을 room 글자 안에 담는다. 자르면 원본 경로를 안내한다.
 function render(doc, room) {
   const head = `\n\n=== ${doc.rel} ===\n`;
@@ -148,7 +170,7 @@ function main() {
   // HANDOFF를 먼저 담고 남는 자리에 STATUS를 담는다(STATUS부터 잘린다)
   const status = readDoc(STATUS);
   const reserve = Math.min(200, render(status, Infinity).length);
-  const handoff = render(readDoc(HANDOFF), LIMIT - header.length - reserve);
+  const handoff = render(readHandoff(), LIMIT - header.length - reserve);
   emit(header + handoff + render(status, LIMIT - header.length - handoff.length));
 }
 

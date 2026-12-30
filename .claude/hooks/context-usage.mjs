@@ -159,7 +159,7 @@ function main() {
     `[컨텍스트 사용률] ${used.toLocaleString('en-US')} / ${size.toLocaleString('en-US')} 토큰, ` +
       `${shown}% (직전 응답 시점 기준 측정값). 인계 기준 ${THRESHOLD}% 이상이다.\n` +
       '전역 지침의 세션 인계 절차: 새 작업을 시작하지 말고 진행 중 단위만 마무리 → ' +
-      'STATUS.md, WORKLOG.md, HANDOFF.md 갱신 → 새 세션 전환을 사용자에게 요청하고 대기.' +
+      'STATUS.md와 자기 브랜치 폴더의 WORKLOG.md, HANDOFF.md 갱신 → 새 세션 전환을 사용자에게 요청하고 대기.' +
       note,
   );
 }

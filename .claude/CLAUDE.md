@@ -23,13 +23,14 @@
 |---|---|---|---|
 | [CHANGES.md](../CHANGES.md) | 원문과 달라진 결정(팀 공유) | 항상(아래에서 자동으로 불러옴) | 사용자가 원문과 다르게 하기로 승인했을 때 |
 | [MEMORY.md](context/MEMORY.md) | 오래 유지되는 결정과 주의점 | 항상(아래에서 자동으로 불러옴) | 사용자가 새로 정했거나 반복해서 필요한 사실을 알았을 때 |
-| [HANDOFF.md](context/HANDOFF.md) | 현재 위치, 다음 작업, 답을 기다리는 것 | 세션 시작(hook이 넣어 줌) | 이어받을 내용이 바뀔 때. 최신 상태로 고쳐 씀 |
-| [STATUS.md](context/STATUS.md) | 작업 단위별 진행 상태 | 세션 시작(hook이 넣어 줌) | 작업 단위가 끝날 때마다 |
-| [WORKLOG.md](context/WORKLOG.md) | 작업 이력 | 과거 경위가 필요할 때만 | 작업 단위가 끝날 때 아래에 추가. 지난 기록은 고치지 않음 |
+| `context/<개인 브랜치>/HANDOFF.md` | 현재 위치, 다음 작업, 답을 기다리는 것 | 세션 시작(hook이 넣어 줌) | 이어받을 내용이 바뀔 때. 최신 상태로 고쳐 씀 |
+| [STATUS.md](context/STATUS.md) | 작업 단위별 진행 상태(팀 공용) | 세션 시작(hook이 넣어 줌) | 작업 단위가 끝날 때마다. 자기가 맡은 줄만 고침 |
+| `context/<개인 브랜치>/WORKLOG.md` | 작업 이력 | 과거 경위가 필요할 때만 | 작업 단위가 끝날 때 아래에 추가. 지난 기록은 고치지 않음 |
 | [SKILLS.md](context/SKILLS.md) | 반복 작업의 절차 | 해당 작업을 시작하기 전 | 절차가 바뀌었을 때 |
 | [DOCS_INDEX.md](context/DOCS_INDEX.md) | 작업별로 읽을 원문 위치 | 요구사항이나 설계를 찾을 때 | 원문 구성이 바뀌었을 때 |
 
 - 원문은 모두 13,594줄이다. 통째로 읽지 말고 DOCS_INDEX.md와 ID 검색으로 필요한 범위만 읽는다.
+- HANDOFF와 WORKLOG는 사람마다 따로 쓴다. 현재 브랜치와 이름이 같은 폴더의 것만 고치고 다른 사람의 폴더는 읽기만 한다. 폴더가 없으면 SKILLS.md의 "개인 기록 폴더 만들기"를 따른다.
 - 세션 시작 때 hook이 넣은 HANDOFF·STATUS 내용이 보이지 않으면 두 파일을 직접 읽는다.
 - 프로젝트에 관한 기억은 자동 메모리(사용자 홈 폴더)가 아니라 MEMORY.md에 적는다.
 
@@ -39,7 +40,7 @@
 
 | 파일 | 시점 | 하는 일 |
 |---|---|---|
-| `hooks/session-start.mjs` | 세션 시작·재개·압축 후 | Git 상태, 원문 변경 여부, HANDOFF·STATUS를 넣어 줌 |
+| `hooks/session-start.mjs` | 세션 시작·재개·압축 후 | Git 상태, 원문 변경 여부, 현재 브랜치의 HANDOFF와 공용 STATUS를 넣어 줌 |
 | `hooks/prompt-lookup.mjs` | 사용자 입력 | 입력에 적힌 `S04-06`, `R-8.4-02`, `DEC-S02-10` 같은 ID의 원문 위치와 CHANGES.md의 변경 여부를 알려 줌 |
 | `hooks/context-usage.mjs` | 도구 실행 후 | 컨텍스트 사용률이 40%를 넘으면 전역 지침의 세션 인계 절차를 알림 |
 

@@ -144,6 +144,7 @@ git fetch origin
 git merge origin/develop
 ```
 
+- AI 도구가 쓰는 개인 기록은 `.claude/context/<별명>/`에 둡니다. 폴더 이름을 브랜치 이름과 똑같이 해야 자동으로 읽힙니다. 폴더가 없으면 AI 도구에 "개인 기록 폴더를 만들어줘"라고 요청합니다.
 - 작업이 끝나면 자기 브랜치를 푸시하고 GitHub에서 `develop`으로 PR을 만듭니다.
 - 개인 브랜치를 계속 쓰므로 PR은 **Create a merge commit**으로 병합합니다. Squash나 Rebase로 병합하면 다음 PR에서 같은 변경이 다시 충돌할 수 있습니다.
 - `master`와 `develop`에는 직접 푸시할 수 없습니다.
