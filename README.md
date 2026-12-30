@@ -14,7 +14,7 @@
 | [AGENTS.md](AGENTS.md) | Codex용 작업 지침 |
 | [.claude/CLAUDE.md](.claude/CLAUDE.md) | Claude Code용 작업 지침 |
 
-이 문서는 팀원이 개발 서버와 개발용 DB에 접속할 수 있게 준비하는 방법을 안내합니다. 프로젝트 실행 방법은 해당 환경을 구성한 뒤 추가합니다.
+이 문서는 팀원이 개발 서버와 개발용 DB에 접속할 수 있게 준비하는 방법을 안내합니다. 백엔드 Python 환경은 [백엔드 Python 준비](#백엔드-python-준비)를 따릅니다. 프로젝트 실행 방법은 구현한 뒤 추가합니다.
 
 ## 공유하면 안 되는 정보
 
@@ -161,6 +161,38 @@ psql -h 127.0.0.1 -p 15432 -U cafe_dev_<번호> -d cafe_dev_<번호>_virtual
 ```
 
 개발용 DB에는 **가상 데이터만** 넣습니다. 실제 매출, 리뷰, 개인정보는 넣지 않습니다.
+
+## 개발용 Redis 접속
+
+개발용 Redis 8.2도 개발 서버에 있고 서버 내부에서만 접속을 받습니다. 로그인 세션에만 쓰며, 개발자마다 따로 실행되는 자기 Redis를 씁니다.
+
+서버 관리자에게 Redis 비밀번호를 1:1 비공개 채널로 받습니다. DB 비밀번호와 다릅니다. 계정은 `cafe_dev_<번호>`, 서버 쪽 포트는 `638<번호>`입니다(1번은 `6381`).
+
+DB와 Redis 터널은 한 번에 연결할 수 있습니다. 이미 DB 터널을 열어 두었다면 닫고 아래 명령을 씁니다.
+
+```powershell
+& "$env:WINDIR\System32\OpenSSH\ssh.exe" -N -o ExitOnForwardFailure=yes -L 127.0.0.1:15432:127.0.0.1:5432 -L 127.0.0.1:16379:127.0.0.1:638<번호> gabia-dev
+```
+
+접속 주소는 자기 PC의 `.env`에만 저장합니다.
+
+```text
+REDIS_URL=redis://cafe_dev_<번호>:<비밀번호>@127.0.0.1:16379/0
+```
+
+디스크에 저장하지 않으므로 Redis가 재시작되면 다시 로그인해야 합니다.
+
+## 백엔드 Python 준비
+
+백엔드는 Python 3.14를 쓰고 [uv](https://docs.astral.sh/uv/)로 관리합니다. `uv`를 설치한 뒤 저장소 폴더에서 실행합니다.
+
+```powershell
+cd backend
+uv sync --locked
+uv run python --version
+```
+
+`Python 3.14.x`가 나오면 준비가 끝난 것입니다. PC에 3.14가 없으면 `uv`가 내려받습니다. 가상환경은 `backend/.venv`에 만들어지며 커밋하지 않습니다.
 
 ## 브랜치와 협업 방법
 
