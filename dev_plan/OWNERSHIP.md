@@ -18,7 +18,7 @@
 | W2 | `auth`, `account`, `store` | `auth`, `store` |
 | W3 | `job`, `retention`, `ops_privacy.py` | 이용 내역 |
 | W4 | `file`, `history` | `files`, `history` |
-| W5 | `app/ai` | - |
+| W5 | `app/ai`의 공통 구조. 기능별 AI 파일은 아래 "공유 영역"을 따름 | - |
 | W6 | `sales`, `menu` | `sales` |
 | W7-사진 | `photo` | `photo` |
 | W7-리뷰 | `review` | `review` |
@@ -40,6 +40,7 @@
 |---|---|---|
 | `app/core`, `app/api` | W1 | 관리 담당과 영향받는 영역 담당 1명이 확인 |
 | `auth`, `permission`, `job`, `history`, `retention`, `app/ai` | 해당 영역 | 계약이 바뀌면 사용하는 영역 담당이 확인([CONTRACTS.md](CONTRACTS.md)의 "계약을 바꿀 때") |
+| `app/ai`의 기능별 지시문, 입출력 스키마, 고유 검증, 모의 응답 | W5가 구조와 병합 관리 | W6(추천), W7-사진, W7-리뷰, W10이 자기 기능의 것을 작성하고 품질을 개선. W5가 확인. 프롬프트 버전 규칙은 S05-07.e |
 | `bootstrap.py` | W1 | 각 영역은 자기 등록 줄만 추가 |
 | Alembic 이력 | W1이 병합 순서 관리 | 각 영역이 자기 테이블의 이력을 작성하고 그 테이블을 쓰는 영역 담당이 확인. 규칙은 S03-05.h |
 | `packages/shared` | W12 공통 | 문구와 이름표는 각 영역이 추가. 부품 구조는 관리 담당이 확인 |
